@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YUKE · Restaurante Japonés en Valencia</title>
+<meta name="description" content="Yuke, restaurante japonés en Valencia. Tradición, exclusividad y sabor en cada plato. Menú especial del mes: Japón, 50 €.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sumi:#0c090b; --lacquer:#171115; --gold:#d8a85a; --gold-soft:#f0cf94;
+  --sakura:#eaa3b6; --ivory:#f4eadb; --muted:#b9ab9a; --torii:#c0392f;
+  --serif:"Cormorant Garamond","Times New Roman",serif;
+  --sans:"Jost",system-ui,sans-serif;
+  --jp:"Shippori Mincho","Hiragino Mincho ProN",serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--sumi);color:var(--ivory);font:300 1.05rem/1.7 var(--sans);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,4vw,3rem);background:rgba(12,9,11,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(216,168,90,.25)}
+nav .logo{font:600 1.5rem var(--serif);letter-spacing:.25em;color:var(--gold);text-decoration:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;padding:0}
+nav ul a{text-decoration:none;font-size:.95rem;color:var(--muted);transition:color .2s}
+nav ul a:hover{color:var(--gold-soft)}
+@media(max-width:640px){nav ul{gap:1rem}nav ul li:nth-child(3){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;padding:5rem 1.2rem 7rem;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 85%,rgba(192,57,47,.28),transparent 60%),radial-gradient(ellipse at 20% 10%,rgba(234,163,182,.12),transparent 50%),var(--sumi)}
+.hero .kanji{font:500 clamp(3.2rem,9vw,6rem)/1.05 var(--jp);color:var(--gold);writing-mode:vertical-rl;position:absolute;left:clamp(1rem,6vw,5rem);top:14%;opacity:.9;text-shadow:0 0 30px rgba(216,168,90,.35);border:1px solid rgba(216,168,90,.5);padding:1rem .6rem}
+.hero h1{font:600 clamp(5rem,17vw,11rem)/.9 var(--serif);letter-spacing:.08em;color:var(--gold);text-shadow:0 0 50px rgba(216,168,90,.35);animation:glow 1.6s ease-out both}
+.hero .sub{margin-top:1.2rem;letter-spacing:.5em;font-size:.95rem;color:var(--ivory)}
+.hero .tag{font:italic 500 clamp(1.2rem,3vw,1.7rem) var(--serif);color:var(--gold-soft);margin-top:.6rem}
+.btns{margin-top:2.2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 2rem;border:1px solid var(--gold);color:var(--gold-soft);text-decoration:none;border-radius:40px;transition:background .25s,color .25s}
+.btn:hover,.btn.solid{background:var(--gold);color:var(--sumi)}
+.btn.solid:hover{background:var(--gold-soft)}
+.fuji{position:absolute;bottom:0;left:0;width:100%;height:30vh;pointer-events:none}
+@keyframes glow{from{opacity:0;letter-spacing:.3em;filter:blur(8px)}to{opacity:1;letter-spacing:.08em;filter:none}}
+@media(max-width:700px){.hero .kanji{position:static;writing-mode:horizontal-tb;display:inline-block;margin-bottom:1.5rem;padding:.3rem 1rem}}
+
+/* petals */
+.petal{position:absolute;top:-30px;width:12px;height:16px;background:var(--sakura);border-radius:80% 0 80% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}.hero h1{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:5.5rem clamp(1.2rem,5vw,4rem)}
+.wrap{max-width:1080px;margin:auto}
+h2{font:600 clamp(2.2rem,5vw,3.4rem)/1.1 var(--serif);color:var(--gold);text-align:center}
+.lead{text-align:center;color:var(--muted);max-width:56ch;margin:.8rem auto 0}
+.rule{height:1px;max-width:260px;margin:1.6rem auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* special menu */
+.special{background:linear-gradient(180deg,var(--sumi),var(--lacquer) 50%,var(--sumi))}
+.seal{margin:3rem auto 0;width:min(320px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 0 8px var(--sumi),0 0 0 9px rgba(216,168,90,.5),0 0 60px rgba(216,168,90,.2);display:grid;place-content:center;text-align:center}
+.seal small{color:var(--muted);letter-spacing:.2em;font-size:.85rem}
+.seal em{font:italic 600 3.4rem/1 var(--serif);color:var(--gold-soft)}
+.seal strong{font:600 4.6rem/1.1 var(--serif);color:var(--gold)}
+.special p.note{text-align:center;margin-top:2.6rem;font:italic 500 1.35rem var(--serif);color:var(--gold-soft)}
+
+/* carta */
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:2.5rem 0 2rem}
+.tabs button{font:400 .95rem var(--sans);background:none;color:var(--muted);border:1px solid rgba(216,168,90,.3);padding:.5rem 1.2rem;border-radius:30px;cursor:pointer;transition:all .2s}
+.tabs button:hover{color:var(--gold-soft);border-color:var(--gold)}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--sumi);border-color:var(--gold)}
+.panel{border:1px solid rgba(216,168,90,.35);border-radius:14px;padding:2rem clamp(1.2rem,4vw,3rem);background:var(--lacquer);position:relative}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(216,168,90,.12);border-radius:10px;pointer-events:none}
+.panel ul{list-style:none;padding:0;columns:2 280px;column-gap:3rem}
+.panel li{break-inside:avoid;padding:.55rem 0;border-bottom:1px solid rgba(244,234,219,.08)}
+.panel li span{color:var(--gold);font-size:.85rem;margin-left:.4rem}
+.panel[hidden]{display:none}
+
+/* info */
+.info{background:var(--lacquer)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.5rem;margin-top:3rem;text-align:center}
+.cols h3{font:600 1.6rem var(--serif);color:var(--gold-soft);margin-bottom:.5rem}
+.cols p{color:var(--muted)}
+footer{text-align:center;padding:3rem 1rem;border-top:1px solid rgba(216,168,90,.25);color:var(--muted);font-size:.9rem}
+footer b{font:italic 500 1.4rem var(--serif);color:var(--gold-soft);display:block;margin-bottom:.4rem;font-weight:500}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#inicio">YUKE</a>
+  <ul>
+    <li><a href="#menu-japon">Menú Japón</a></li>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#visitanos">Visítanos</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="kanji" aria-hidden="true">悠家</div>
+  <div>
+    <h1>YUKE</h1>
+    <p class="sub">RESTAURANTE JAPONÉS</p>
+    <p class="tag">Tradición, exclusividad y sabor en cada plato</p>
+    <div class="btns">
+      <a class="btn solid" href="#menu-japon">Menú del mes</a>
+      <a class="btn" href="#carta">Ver la carta</a>
+    </div>
+  </div>
+  <svg class="fuji" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a24"/><stop offset="1" stop-color="#0c090b"/></linearGradient></defs>
+    <path d="M0 300V250L220 215L420 235L560 120L600 60L640 120L780 235L980 205L1200 245V300Z" fill="url(#g)"/>
+    <path d="M560 120L600 60L640 120L618 108L600 128L582 106Z" fill="#f4eadb" opacity=".85"/>
+    <g fill="#c0392f"><rect x="1010" y="215" width="8" height="85"/><rect x="1072" y="215" width="8" height="85"/><path d="M996 205H1094L1086 222H1004Z"/><rect x="1008" y="232" width="74" height="6"/></g>
+  </svg>
+</header>
+
+<section class="special" id="menu-japon">
+  <div class="wrap">
+    <h2>Menú especial del mes: Japón</h2>
+    <div class="rule"></div>
+    <p class="lead">Un recorrido por la cocina japonesa, con una selección de entrantes, sushi, platos principales y postres.</p>
+    <div class="seal" role="img" aria-label="Menú único, 50 euros">
+      <small>MENÚ ÚNICO</small>
+      <strong>50 €</strong>
+    </div>
+    <p class="note">Una experiencia gastronómica única, solo en YUKE</p>
+  </div>
+</section>
+
+<section id="carta">
+  <div class="wrap">
+    <h2>La carta</h2>
+    <div class="rule"></div>
+    <div class="tabs" role="tablist" aria-label="Categorías de la carta"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<section class="info" id="visitanos">
+  <div class="wrap">
+    <h2>Visítanos</h2>
+    <div class="rule"></div>
+    <div class="cols">
+      <div><h3>Dirección</h3><p>Calle Mayor, 105<br>Valencia</p></div>
+      <div><h3>Horario</h3><p>Cocina abierta hasta las 23:00.<br>Consulta el horario actualizado en Google.</p></div>
+      <div><h3>Opiniones</h3><p>4,7 de 5 en Google, con más de 700 valoraciones.</p></div>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Yuke+Restaurante+Calle+Mayor+105+Valencia" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>YUKE · Donde Japón cobra vida</b>
+  Restaurante Japonés · Valencia
+</footer>
+
+<script>
+const carta = {
+  "Entrantes":["Edamame con sal marina","Gyozas de cerdo o langostino|6 uds","Harumaki de verduras|6 uds","Tako Su|pulpo con salsa ponzu","Ensalada Wakame con sésamo","Sopa Miso tradicional","Sopa de almejas al estilo japonés","Tartar de atún rojo con aguacate","Tempura de verduras y marisco"],
+  "Sushi & Sashimi":["Nigiri de Salmón|4 uds","Nigiri de Atún rojo|4 uds","Nigiri de Lubina|4 uds","Nigiri de Langostino|4 uds","Sashimi de Salmón|8 uds","Sashimi de Atún rojo|8 uds","Maki Variado|8 uds","California Roll|8 uds","Dragon Roll|8 uds","Spicy Tuna Roll|8 uds"],
+  "Carnes":["Wagyu Japonés A5|premium","Solomillo de ternera Kobe|premium","Ternera Teriyaki","Entrecot de vaca japonesa","Pato Pekín con salsa hoisin","Pollo Karaage|pollo frito japonés","Costillas de ternera en salsa miso"],
+  "Pescados":["Salmón Teriyaki","Atún rojo Tataki","Lubina al miso","Dorada a la plancha","Rodaballo con salsa yuzu","Tataki de pez mantequilla","Tataki de pez limón"],
+  "Mariscos":["Cangrejo Real de Kamchatka","Cangrejo de Alaska","Cangrejo de río japonés|Sugani","Centollo del Pacífico","Buey de Mar japonés","Bogavante japonés|Ise Ebi","Langosta del mar","Langostinos Tigre","Gambas rojas de Hokkaido","Gambas Blancas","Vieiras de Hokkaido","Zamburiñas Japonesas","Mejillones al vapor","Pulpo del Pacífico","Navajas del mar","Marisco variado del día"],
+  "Platos típicos":["Ramen Tonkotsu","Ramen Miso","Ramen Shoyu","Udon con Tempura","Soba frío o caliente","Donburi de Atún|maguro","Donburi de Salmón|sake","Okonomiyaki","Takoyaki","Tempura Mixta","Katsudon","Gyudon","Mochi Japonés","Unagi Don","Tonkatsu"],
+  "Postres":["Mochi de té verde","Mochi de sakura","Tarta de matcha","Cheesecake de yuzu","Helado de vainilla con té verde","Dorayaki","Taiyaki","Mousse de chocolate blanco y té matcha","Fruta fresca de temporada"],
+  "Bebidas":["Sake Premium","Sake Junmai","Cerveza Asahi","Cerveza Sapporo","Té Verde Japonés","Refrescos Premium","Ramune","Cócteles Japoneses","Vino Japonés","Agua Mineral"]
+};
+const tabs = document.querySelector('.tabs'), panels = document.getElementById('panels');
+Object.entries(carta).forEach(([name, items], i) => {
+  const b = document.createElement('button');
+  b.textContent = name; b.setAttribute('role','tab'); b.id = 't'+i;
+  b.setAttribute('aria-controls','p'+i); b.setAttribute('aria-selected', i===0);
+  const p = document.createElement('div');
+  p.className = 'panel'; p.id = 'p'+i; p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby','t'+i); p.hidden = i!==0;
+  const ul = document.createElement('ul');
+  items.forEach(t => { const [n, note] = t.split('|'); const li = document.createElement('li'); li.textContent = n;
+    if (note) { const s = document.createElement('span'); s.textContent = '(' + note + ')'; li.appendChild(s); } ul.appendChild(li); });
+  p.appendChild(ul); panels.appendChild(p); tabs.appendChild(b);
+  b.onclick = () => { tabs.querySelectorAll('button').forEach((x,j)=>{x.setAttribute('aria-selected', j===i); panels.children[j].hidden = j!==i;}); };
+});
+
+// pétalos de sakura
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const hero = document.querySelector('.hero');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i'); p.className = 'petal';
+    p.style.left = Math.random()*100 + '%';
+    p.style.setProperty('--dx', (Math.random()*160-80) + 'px');
+    p.style.animationDuration = (9 + Math.random()*9) + 's';
+    p.style.animationDelay = (-Math.random()*14) + 's';
+    p.style.transform = 'scale(' + (.6 + Math.random()*.8) + ')';
+    hero.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
