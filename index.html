@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YUKE · Restaurante Japonés en Valencia</title>
+<title>YUKE · Restaurante Japonés</title>
 <meta name="description" content="Yuke, restaurante japonés en Valencia. Tradición, exclusividad y sabor en cada plato. Menú especial del mes: Japón, 50 €.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,6 +85,14 @@ h2{font:600 clamp(2.2rem,5vw,3.4rem)/1.1 var(--serif);color:var(--gold);text-ali
 .cols p{color:var(--muted)}
 footer{text-align:center;padding:3rem 1rem;border-top:1px solid rgba(216,168,90,.25);color:var(--muted);font-size:.9rem}
 footer b{font:italic 500 1.4rem var(--serif);color:var(--gold-soft);display:block;margin-bottom:.4rem;font-weight:500}
+
+/* aviso clausura (parodia) */
+.closed{background:#1a0907;border-bottom:2px solid var(--torii);padding:2.2rem clamp(1.2rem,5vw,4rem);display:flex;gap:2rem;align-items:center;justify-content:center;flex-wrap:wrap;text-align:left}
+.stamp{font:600 clamp(2rem,6vw,3.2rem)/1 var(--serif);color:var(--torii);border:4px double var(--torii);padding:.4rem 1.2rem;transform:rotate(-6deg);letter-spacing:.12em;text-shadow:0 0 18px rgba(192,57,47,.4)}
+.closed div{max-width:60ch}
+.closed h2{text-align:left;font-size:1.7rem;color:var(--ivory)}
+.closed p{color:var(--muted);margin-top:.4rem}
+.closed small{display:block;margin-top:.6rem;color:var(--gold-soft);font-style:italic}
 </style>
 </head>
 <body>
@@ -97,6 +105,14 @@ footer b{font:italic 500 1.4rem var(--serif);color:var(--gold-soft);display:bloc
     <li><a href="#visitanos">Visítanos</a></li>
   </ul>
 </nav>
+
+<aside class="closed" role="alert">
+  <div class="stamp" aria-hidden="true">CLAUSURADO</div>
+  <div>
+    <h2>Este establecimiento ha sido clausurado por el CNI</h2>
+    <p>Motivo oficial: exceso de wagyu A5 sin declarar y sospechas de espionaje gastronómico. Todas las reservas han quedado automáticamente anuladas</p>
+  </div>
+</aside>
 
 <header class="hero" id="inicio">
   <div class="kanji" aria-hidden="true">悠家</div>
@@ -144,19 +160,16 @@ footer b{font:italic 500 1.4rem var(--serif);color:var(--gold-soft);display:bloc
     <h2>Visítanos</h2>
     <div class="rule"></div>
     <div class="cols">
-      <div><h3>Dirección</h3><p>Calle Mayor, 105<br>Valencia</p></div>
-      <div><h3>Horario</h3><p>Cocina abierta hasta las 23:00.<br>Consulta el horario actualizado en Google.</p></div>
-      <div><h3>Opiniones</h3><p>4,7 de 5 en Google, con más de 700 valoraciones.</p></div>
-    </div>
-    <div class="btns">
-      <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Yuke+Restaurante+Calle+Mayor+105+Valencia" target="_blank" rel="noopener">Cómo llegar</a>
+      <div><h3>Dirección</h3><p>Calle Imaginaria, 0<br>Ciudad ficticia</p></div>
+      <div><h3>Horario</h3><p>Cerrado hasta nuevo aviso,<br>por orden del CNI.</p></div>
+      <div><h3>Opiniones</h3><p>0 de 5. Los clientes no pueden pasar de la cinta.</p></div>
     </div>
   </div>
 </section>
 
 <footer>
   <b>YUKE · Donde Japón cobra vida</b>
-  Restaurante Japonés · Valencia
+  Restaurante ficticio · Web de parodia, sin relación con ningún negocio real
 </footer>
 
 <script>
@@ -200,4 +213,3 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 </body>
 </html>
-
